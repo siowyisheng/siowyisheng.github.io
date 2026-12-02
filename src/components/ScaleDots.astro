@@ -1,0 +1,8 @@
+---
+import { SCALES } from '../lib';
+const { scale } = Astro.props as { scale: keyof typeof SCALES };
+const { dots, label } = SCALES[scale];
+---
+<span class="scale" title={`Scale: ${label}`} aria-label={`Scale: ${label}`} role="img">
+  {[1, 2, 3].map(n => <span class={n <= dots ? 'dot on' : 'dot'}></span>)}
+</span>

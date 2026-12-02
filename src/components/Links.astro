@@ -1,0 +1,12 @@
+---
+import { isSoftware, type Project } from '../lib';
+const { project } = Astro.props as { project: Project };
+const link = project.data.link;
+const repo = isSoftware(project) ? project.data.repo : undefined;
+---
+{(link || repo) && (
+  <p class="links">
+    {link && <a href={link} target="_blank" rel="noopener">Visit ↗</a>}
+    {repo && <a href={repo} target="_blank" rel="noopener">Source ↗</a>}
+  </p>
+)}

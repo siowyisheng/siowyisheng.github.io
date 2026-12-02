@@ -1,0 +1,10 @@
+---
+const { active } = Astro.props as { active: 'software' | 'experiences' };
+const tabs = [
+  { id: 'software', label: 'Software', href: '/' },
+  { id: 'experiences', label: 'Experiences', href: '/experiences/' },
+];
+---
+<nav class="tabs" aria-label="Kinds of Project">
+  {tabs.map(t => <a href={t.href} aria-current={active === t.id ? 'page' : undefined}>{t.label}</a>)}
+</nav>

@@ -1,0 +1,59 @@
+backend:
+  name: github
+  repo: siowyisheng/siowyisheng.github.io
+  branch: main
+
+site_url: https://siowyisheng.github.io/
+display_url: https://siowyisheng.github.io/
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: software
+    label: Software
+    label_singular: Software
+    description: Things you built or contributed to. Shown on the Software tab.
+    folder: src/content/software
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: blurb, label: Blurb, widget: text, hint: "One line, about 25 words. The only text on the card." }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, format: "YYYY-MM-DD", hint: "Only the year is shown. Projects are ordered by this date, newest first." }
+      - { name: timing, label: Timing, widget: select, default: at, options: [{ label: "At (shows 2024)", value: at }, { label: "From (ongoing; shows From 2024)", value: from }, { label: "Until (ended; shows Until 2024)", value: until }] }
+      - { name: role, label: Role, widget: select, default: built, options: [{ label: "Built (mine)", value: built }, { label: "Contributed (someone else's, I helped)", value: contributed }] }
+      - { name: roleDetail, label: Role Detail, widget: text, required: false, hint: "Only for Contributed: what your contribution was. Shown on the Project's page." }
+      - { name: image, label: Image, widget: image, required: false, hint: "Shown 16:9 on the card. Leave empty (e.g. if confidential) to show a title tile instead." }
+      - { name: trailer, label: Trailer, widget: file, required: false, media_folder: /public/trailers, public_folder: /trailers, hint: "Optional. MP4 (H.264), silent, 21 seconds or less, under about 8 MB. Plays muted on loop on the card." }
+      - { name: link, label: Link, widget: string, required: false, hint: "Where to see or use it, e.g. https://…" }
+      - { name: repo, label: Source, widget: string, required: false, hint: "Source code URL, if public" }
+      - { name: draft, label: "Draft (hidden from visitors)", widget: boolean, default: false }
+      - { name: body, label: Write-up, widget: markdown, required: false, hint: "Optional. If this (or Role Detail) is filled, the card opens a page for this Project." }
+
+  - name: experiences
+    label: Experiences
+    label_singular: Experience
+    description: Things you did rather than built, e.g. talks, jobs, running a game. Shown on the Experiences tab.
+    folder: src/content/experiences
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: blurb, label: Blurb, widget: text, hint: "One line, about 25 words. The only text on the card." }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, format: "YYYY-MM-DD", hint: "Only the year is shown. Projects are ordered by this date, newest first." }
+      - { name: timing, label: Timing, widget: select, default: at, options: [{ label: "At (shows 2024)", value: at }, { label: "From (ongoing; shows From 2024)", value: from }, { label: "Until (ended; shows Until 2024)", value: until }] }
+      - { name: scale, label: Scale, widget: select, default: small, options: [{ label: "Small — a single event or a few days", value: small }, { label: "Medium — weeks to months", value: medium }, { label: "Large — a year or more", value: large }] }
+      - { name: image, label: Image, widget: image, required: false, hint: "Shown 16:9 on the card. Leave empty (e.g. if confidential) to show a title tile instead." }
+      - { name: trailer, label: Trailer, widget: file, required: false, media_folder: /public/trailers, public_folder: /trailers, hint: "Optional. MP4 (H.264), silent, 21 seconds or less, under about 8 MB. Plays muted on loop on the card." }
+      - { name: link, label: Link, widget: string, required: false, hint: "Where to see more, e.g. slides or event page" }
+      - { name: draft, label: "Draft (hidden from visitors)", widget: boolean, default: false }
+      - { name: body, label: Detail, widget: markdown, required: false, hint: "Optional, up to about 80 words. If filled, the card opens a page for this Experience." }

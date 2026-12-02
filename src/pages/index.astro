@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Tabs from '../components/Tabs.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { getSoftware } from '../lib';
+const software = await getSoftware();
+---
+<Base home>
+  <Tabs active="software" />
+  <ProjectGrid projects={software} empty="Nothing here yet." />
+</Base>

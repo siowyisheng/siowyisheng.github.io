@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import fontsCss from '../styles/fonts.css?raw';
+import { NAME, INTRO, SITE_DESCRIPTION, LINKS } from '../consts';
+const { title, description = SITE_DESCRIPTION, home = false } = Astro.props as {
+  title?: string;
+  description?: string;
+  home?: boolean;
+};
+const fullTitle = title ? `${title} | ${NAME}` : NAME;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <style is:inline set:html={fontsCss}></style>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/montserrat-latin-800-normal.woff2" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header class="site-header">
+        {home ? <h1 class="name">{NAME}</h1> : <p class="name"><a href="/">{NAME}</a></p>}
+        <p class="intro">{INTRO}</p>
+        <ul class="site-links">{LINKS.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </header>
+      <main><slot /></main>
+      <footer class="footer">
+        <p><a class="admin-link" href="/admin/">Made</a> and maintained by <strong>{NAME}</strong></p>
+      </footer>
+    </div>
+    <script>
+      // Trailers load only when near the screen, then play muted on loop while visible.
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-trailer]');
+      const load = (v: HTMLVideoElement) => {
+        if (!v.src) v.src = v.dataset.src!;
+      };
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        videos.forEach(v => {
+          v.controls = true;
+          v.preload = 'metadata';
+          load(v);
+        });
+      } else {
+        const io = new IntersectionObserver(
+          entries => {
+            for (const { target, isIntersecting } of entries) {
+              const v = target as HTMLVideoElement;
+              if (isIntersecting) {
+                load(v);
+                v.play().catch(() => (v.controls = true));
+              } else v.pause();
+            }
+          },
+          { threshold: 0.5 },
+        );
+        videos.forEach(v => io.observe(v));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+import ScaleDots from './ScaleDots.astro';
+import { formatDate, isSoftware, type Project } from '../lib';
+const { project } = Astro.props as { project: Project };
+---
+<p class="meta">
+  <span class="date">{formatDate(project)}</span>
+  {isSoftware(project) && project.data.role === 'contributed' && <span class="pill">Contributed</span>}
+  {!isSoftware(project) && <ScaleDots scale={project.data.scale} />}
+  {import.meta.env.DEV && project.data.draft && <span class="pill draft">Draft</span>}
+</p>

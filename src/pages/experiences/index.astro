@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { getExperiences } from '../../lib';
+const experiences = await getExperiences();
+---
+<Base title="Experiences" home>
+  <Tabs active="experiences" />
+  <ProjectGrid projects={experiences} empty="Nothing here yet." />
+</Base>

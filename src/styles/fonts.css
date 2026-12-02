@@ -1,0 +1,7 @@
+@font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url('/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 800; font-display: swap; src: url('/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: Merriweather; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/merriweather-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Merriweather; font-weight: 400; font-style: italic; font-display: swap; src: url('/fonts/merriweather-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: Merriweather; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/merriweather-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: Merriweather; font-weight: 700; font-style: italic; font-display: swap; src: url('/fonts/merriweather-latin-700-italic.woff2') format('woff2'); }
+

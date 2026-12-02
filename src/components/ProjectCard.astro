@@ -1,0 +1,17 @@
+---
+import Media from './Media.astro';
+import Meta from './Meta.astro';
+import Links from './Links.astro';
+import { hasPage, pageUrl, type Project } from '../lib';
+const { project, eager = false } = Astro.props as { project: Project; eager?: boolean };
+const page = hasPage(project);
+---
+<article class:list={['card', { 'has-page': page }]}>
+  <Media project={project} eager={eager} />
+  <div class="card-body">
+    <Meta project={project} />
+    <h2>{page ? <a class="card-link" href={pageUrl(project)}>{project.data.title}</a> : project.data.title}</h2>
+    <p class="blurb">{project.data.blurb}</p>
+    <Links project={project} />
+  </div>
+</article>

@@ -1,0 +1,9 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getSoftware, hasPage } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await getSoftware()).filter(hasPage).map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+---
+<ProjectPage project={Astro.props.project} />

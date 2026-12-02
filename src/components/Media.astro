@@ -1,0 +1,12 @@
+---
+import { tileColor, type Project } from '../lib';
+const { project, eager = false } = Astro.props as { project: Project; eager?: boolean };
+const { title, image, trailer } = project.data;
+---
+<div class="media" style={`--tile: ${tileColor(title)}`}>
+  {!image && <div class="tile" aria-hidden="true"><span>{title}</span></div>}
+  {image && !trailer && <img src={image} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  {trailer && (
+    <video data-trailer data-src={trailer} poster={image} muted loop playsinline preload="none" aria-label={`Trailer for ${title}`}></video>
+  )}
+</div>
